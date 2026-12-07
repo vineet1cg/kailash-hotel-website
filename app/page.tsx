@@ -59,15 +59,33 @@ export default function HomePage() {
           </div>
 
           <div className="hero__media enter-up">
-            <div className="hero__main-frame">
-              <Image
-                src="/images/kailash-dining-room-cropped.jpg"
-                alt={restaurant.images[1].alt}
-                fill
-                loading="eager"
-                fetchPriority="high"
-                sizes="(max-width: 960px) 100vw, 48vw"
-              />
+            <div className="hero__stage">
+              <div className="hero__main-frame">
+                <Image
+                  src="/images/kailash-dining-room-cropped.jpg"
+                  alt={restaurant.images[1].alt}
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 960px) 100vw, 48vw"
+                />
+              </div>
+
+              <div className="hero__inset">
+                <div className="hero__inset-thumb">
+                  <Image
+                    src="/images/kailash-table-menu.jpg"
+                    alt={restaurant.images[2].alt}
+                    fill
+                    loading="eager"
+                    sizes="64px"
+                  />
+                </div>
+                <div>
+                  <p className="hero__inset-label">Dine-in & TP 9</p>
+                  <p className="hero__inset-title">114 pure-veg dishes</p>
+                </div>
+              </div>
             </div>
 
             <div className="hero__strip">
@@ -177,7 +195,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header-row">
             <SectionHeading
-              eyebrow="From the owner's specials"
+              eyebrow="01 · House specials"
               title="House thalis, pav bhaji & bulk bowls"
               description="Popular dine-in plates and TP 9 takeaway specials shared directly by Kailash Food Corner."
             />
@@ -187,7 +205,7 @@ export default function HomePage() {
           </div>
 
           <div className="specials-grid">
-            {restaurant.houseSpecials.map((special) => (
+            {restaurant.houseSpecials.map((special, index) => (
               <article className="special-card" key={special.title}>
                 <div className="special-card__media">
                   <Image
@@ -199,7 +217,12 @@ export default function HomePage() {
                 </div>
                 <div className="special-card__body">
                   <div className="special-card__meta">
-                    <span className="special-card__badge">{special.badge}</span>
+                    <span className="special-card__badge">
+                      <span className="special-card__num" style={{ marginRight: "6px", color: "inherit" }}>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {special.badge}
+                    </span>
                     <span className="special-card__price tabular">{special.priceLabel}</span>
                   </div>
                   <h3>{special.title}</h3>
@@ -215,7 +238,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header-row">
             <SectionHeading
-              eyebrow="Inside the kitchen & dining hall"
+              eyebrow="02 · Kitchen & dining"
               title="Watch the kitchen at work"
               description="Real clips from Sargasan — high-flame wok tossing, fresh hand-rolled rotis, plated thalis, and guests at the table."
             />
@@ -232,7 +255,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header-row">
             <SectionHeading
-              eyebrow="Menu highlights"
+              eyebrow="03 · Selected dishes"
               title="Ordered most often"
               description="Verified vegetarian favourites across Punjabi paneer, kaju gravies, dal, bhaji pav, Indo-Chinese starters, and shakes."
             />
@@ -261,7 +284,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container reviews-layout">
           <div>
-            <p className="eyebrow">Guest reviews</p>
+            <p className="eyebrow">04 · Guest notes</p>
             <div className="reviews-score">
               <p className="reviews-score__num tabular">{restaurant.rating.value}</p>
               <span className="reviews-score__meta tabular">
