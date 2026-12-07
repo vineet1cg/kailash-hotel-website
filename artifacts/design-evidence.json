@@ -1,0 +1,50 @@
+{
+  "contract": "Public multi-page restaurant website for Kailash Food Corner. Primary action: review the verified menu and request a table. Hierarchy: restaurant identity and dining room first, followed by menu, proof, location, and reservation. Direction: warm modern neighbourhood dining with ivory paper, leaf green, chilli red, editorial serif type and real listing photography. Constraints: Next.js App Router, TypeScript, 390px and 1440px layouts, keyboard access, reduced motion and local next/image assets.",
+  "targetViewports": ["390x844", "1440x900"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Mobile and desktop Lighthouse navigation audits each scored 100 for accessibility. Keyboard-visible focus, semantic headings, labelled controls, field-level errors, inert mobile-menu background, contrast, and reduced-motion handling were checked."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "The 390x844 mobile layout has no horizontal document overflow; navigation becomes a full-height touch menu, form fields stack, and the menu category rail scrolls horizontally. The 1440x900 layout preserves the editorial two-column hero and navigation."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Root loading skeleton reserves the full viewport below the header; Lighthouse reported no cumulative layout shift after the final fix."
+    },
+    "empty": {
+      "status": "not-applicable",
+      "reason": "The site has no user-owned collection or search results; blank form fields are the intended initial state and always include labels and guidance."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Empty reservation submission displayed specific accessible errors for name, phone, date, time and message; API and page error paths provide a call fallback and retry action."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Unavailable owner email and founding story are explicitly marked as placeholders in the central data file, and the About page explains that those claims were not available from listing sources."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "A future reservation was submitted through the rendered form and returned the live-region confirmation that the restaurant will confirm by phone."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "The public restaurant site has no authentication, geolocation prompt, camera, notification, or permission-gated feature."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "390x844",
+      "artifact": "rendered/home-mobile.png",
+      "observation": "Mobile home hero fits without overflow, keeps a readable type scale, preserves both primary actions, and exposes the compact navigation control with a 44px target."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "rendered/home-desktop.png",
+      "observation": "Desktop first viewport communicates the restaurant immediately with verified cuisine copy, rating, two calls to action, stable navigation, and a cropped real dining-room photo."
+    }
+  ]
+}

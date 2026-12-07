@@ -1,0 +1,11 @@
+node_modules
+.next
+coverage
+.env*
+!.env.example
+npm-debug.log*
+*.tsbuildinfo
+
+# Raw WhatsApp export archive (used assets are tracked under public/images and public/videos)
+WhatsApp Chat with kailash sargasan.zip
+WhatsApp Chat with kailash sargasan/
