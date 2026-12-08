@@ -38,7 +38,7 @@ export default function AboutPage() {
               Whether you are stopping in for a quick ₹100–₹160 Punjabi thali at lunch, sharing Mumbai-style pav bhaji and Hakka noodles with friends, or picking up 1 kg sabzi packs for family dinner, everything on the menu is 100% vegetarian, with Jain and Swaminarayan options on key dishes.
             </p>
             <p>
-              Guests across TP 9, Sargasan can also call{" "}
+              Guests across TP 9 (Town Planning Scheme 9), Sargasan can also call{" "}
               <a href={`tel:${restaurant.business.orderPhone.e164}`} style={{ textDecoration: "underline" }}>
                 {restaurant.business.orderPhone.display}
               </a>{" "}
@@ -85,8 +85,8 @@ export default function AboutPage() {
             </div>
             <div className="atmosphere-card">
               <Image
-                src="/images/kailash-table-menu.jpg"
-                alt={restaurant.images[2].alt}
+                src="/images/butter-tawa-roti.jpg"
+                alt={restaurant.images[4].alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
               />

@@ -32,7 +32,14 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F5F0E6",
+  // viewport-fit=cover: paint edge-to-edge past notch/Dynamic Island
+  // interactive-widget: keyboard shrinks layout (Android Chrome) so bottom-pinned UI moves up
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F0E6" },
+    { media: "(prefers-color-scheme: dark)", color: "#161412" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -84,7 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       lang="en"
       className={`${instrumentSans.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
     >
-      <body>
+      <body suppressHydrationWarning>
         <StructuredData />
         <Navbar />
         {children}

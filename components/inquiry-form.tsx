@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, LoaderCircle, Send } from "lucide-react";
 import {
   contactSchema,
@@ -21,10 +21,19 @@ function asString(value: FormDataEntryValue | null) {
 
 export function InquiryForm({ kind }: InquiryFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
+  const noticeRef = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<FormState>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverMessage, setServerMessage] = useState("");
+  const [largePary, setLargeParty] = useState(false);
   const minDate = useMemo(() => new Date().toISOString().slice(0, 10), []);
+
+  // Scroll the notice into view whenever it becomes visible (F5)
+  useEffect(() => {
+    if ((state === "success" || (state === "error" && serverMessage)) && noticeRef.current) {
+      noticeRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [state, serverMessage]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -193,16 +202,27 @@ export function InquiryForm({ kind }: InquiryFormProps) {
                 id="reservation-time"
                 name="time"
                 type="time"
+                min="11:30"
+                max="23:30"
                 required
                 {...errorProps("time")}
               />
+              <span className="field-hint">
+                Lunch 11:30 AM–4:00 PM · Dinner 6:30–11:30 PM
+              </span>
               {fieldError("time")}
             </div>
             <div className="field field--full">
               <label htmlFor="reservation-guests">
                 Guests <span aria-hidden="true">*</span>
               </label>
-              <select id="reservation-guests" name="guests" defaultValue="2" {...errorProps("guests")}>
+              <select
+                id="reservation-guests"
+                name="guests"
+                defaultValue="2"
+                {...errorProps("guests")}
+                onChange={(e) => setLargeParty(e.target.value === "31")}
+              >
                 {Array.from({ length: 12 }, (_, index) => index + 1).map((number) => (
                   <option key={number} value={number}>
                     {number} {number === 1 ? "guest" : "guests"}
@@ -210,7 +230,17 @@ export function InquiryForm({ kind }: InquiryFormProps) {
                 ))}
                 <option value="20">13–20 guests</option>
                 <option value="30">21–30 guests</option>
+                <option value="31">More than 30 guests</option>
               </select>
+              {largePary && (
+                <span className="field-hint field-hint--warn" role="alert">
+                  For parties over 30, please call{" "}
+                  <a href={`tel:${restaurant.business.phone.e164}`}>
+                    {restaurant.business.phone.display}
+                  </a>{" "}
+                  directly — we&rsquo;ll confirm capacity on the spot.
+                </span>
+              )}
               {fieldError("guests")}
             </div>
           </>
@@ -253,8 +283,22 @@ export function InquiryForm({ kind }: InquiryFormProps) {
         </div>
       </div>
 
+      <div ref={noticeRef} aria-live="polite" aria-atomic="true">
+        {state === "success" ? (
+          <div className="form-notice form-notice--success" role="status">
+            <CheckCircle2 aria-hidden="true" size={18} strokeWidth={1.6} />
+            <span>{serverMessage}</span>
+          </div>
+        ) : null}
+        {state === "error" && serverMessage ? (
+          <div className="form-notice form-notice--error" role="alert">
+            {serverMessage}
+          </div>
+        ) : null}
+      </div>
+
       <div className="form-footer">
-        <button className="submit-button" type="submit" disabled={state === "submitting"}>
+        <button className="submit-button" type="submit" disabled={state === "submitting" || largePary}>
           {state === "submitting" ? (
             <>
               <LoaderCircle className="spin" aria-hidden="true" size={16} strokeWidth={1.6} />
@@ -268,20 +312,6 @@ export function InquiryForm({ kind }: InquiryFormProps) {
           )}
         </button>
         <p>The restaurant replies by phone during service hours.</p>
-      </div>
-
-      <div aria-live="polite" aria-atomic="true">
-        {state === "success" ? (
-          <div className="form-notice form-notice--success" role="status">
-            <CheckCircle2 aria-hidden="true" size={18} strokeWidth={1.6} />
-            <span>{serverMessage}</span>
-          </div>
-        ) : null}
-        {state === "error" && serverMessage ? (
-          <div className="form-notice form-notice--error" role="alert">
-            {serverMessage}
-          </div>
-        ) : null}
       </div>
     </form>
   );

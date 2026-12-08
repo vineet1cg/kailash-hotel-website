@@ -51,6 +51,8 @@ export function VideoReels({
                 alt={video.title}
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
+                placeholder="blur"
+                blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='%23201D1A'/%3E%3C/svg%3E"
               />
               <div className="reel-card__overlay">
                 <span className="reel-card__category">{video.category}</span>

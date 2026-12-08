@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock3, CreditCard, MapPin, Phone, Star, Truck } from "lucide-react";
+import { ArrowRight, CreditCard, Phone, Star, Truck } from "lucide-react";
 import { CTAButton } from "@/components/cta-button";
 import { VideoReels } from "@/components/media-reel-gallery";
 import { MenuItemCard } from "@/components/menu-item-card";
@@ -27,33 +27,32 @@ export default function HomePage() {
           <div className="hero__copy enter-up">
             <OpenStatusBadge />
             <h1 className="hero__title">
-              Pure vegetarian comfort food{" "}
-              <span className="hero__title-accent">in Sargasan</span>
+              Home-style quality and bold taste{" "}
+              <span className="hero__title-accent">in the heart of Sargasan</span>
             </h1>
             <p className="hero__lede">
-              Punjabi sabzis, daily thalis, wok-tossed Chinese, buttered bhaji pav, and cold shakes — served fresh in Avani Prasth with free delivery across TP 9.
+              Pure-vegetarian Punjabi sabzis, dal, pav bhaji, wok-tossed Chinese, dosa, and cold shakes — served fresh at Avani Prasth, Sargasan with free TP&nbsp;9 delivery.
             </p>
 
+            {/* Primary action: order. Reserve & explore are secondary paths. */}
             <div className="hero__actions">
-              <CTAButton href="/menu">Explore the menu</CTAButton>
+              <OrderPlatformLinks size="hero" />
               <CTAButton href="/reserve" variant="secondary">
                 Reserve a table
               </CTAButton>
             </div>
 
             <div style={{ marginTop: "14px" }}>
-              <OrderPlatformLinks size="compact" />
+              <CTAButton href="/menu" variant="ghost">
+                Explore the menu <ArrowRight aria-hidden="true" size={16} strokeWidth={1.6} style={{ display: "inline", verticalAlign: "middle", marginLeft: "4px" }} />
+              </CTAButton>
             </div>
 
             <div className="hero__facts">
               <RatingBadge />
               <span className="hero__fact-item">
                 <Truck aria-hidden="true" size={16} strokeWidth={1.6} />
-                Free delivery in TP 9
-              </span>
-              <span className="hero__fact-item">
-                <MapPin aria-hidden="true" size={16} strokeWidth={1.6} />
-                Beside HDFC Bank, Avani Prasth
+                Free delivery in TP&nbsp;9 (Town Planning Scheme 9, Sargasan)
               </span>
             </div>
           </div>
@@ -82,7 +81,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div>
-                  <p className="hero__inset-label">Dine-in & TP 9</p>
+                  <p className="hero__inset-label">Dine-in & local delivery</p>
                   <p className="hero__inset-title">114 pure-veg dishes</p>
                 </div>
               </div>
@@ -125,15 +124,16 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Info strip: payments only — clock/address/phone already in hero */}
       <section className="info-strip" aria-label="Restaurant quick information">
-        <div className="container info-strip__grid">
+        <div className="container info-strip__grid info-strip__grid--slim">
           <div className="info-strip__item">
             <span className="info-strip__icon" aria-hidden="true">
-              <Clock3 size={18} strokeWidth={1.6} />
+              <CreditCard size={18} strokeWidth={1.6} />
             </span>
             <div>
-              <p className="info-strip__label">Daily sittings</p>
-              <p className="info-strip__value tabular">11:30 AM–4:00 PM · 6:30–11:30 PM</p>
+              <p className="info-strip__label">Accepted at the table</p>
+              <p className="info-strip__value">GPay, BHIM UPI, PhonePe & cash</p>
             </div>
           </div>
 
@@ -142,7 +142,7 @@ export default function HomePage() {
               <Phone size={18} strokeWidth={1.6} />
             </span>
             <div>
-              <p className="info-strip__label">Direct orders & delivery</p>
+              <p className="info-strip__label">Call to order</p>
               <p className="info-strip__value tabular">
                 <a href={`tel:${restaurant.business.orderPhone.e164}`}>
                   {restaurant.business.orderPhone.display}
@@ -166,26 +166,6 @@ export default function HomePage() {
                   Zomato
                 </a>
               </p>
-            </div>
-          </div>
-
-          <div className="info-strip__item">
-            <span className="info-strip__icon" aria-hidden="true">
-              <MapPin size={18} strokeWidth={1.6} />
-            </span>
-            <div>
-              <p className="info-strip__label">Location</p>
-              <p className="info-strip__value">Shop 8, Avani Prasth, TP 9, Sargasan</p>
-            </div>
-          </div>
-
-          <div className="info-strip__item">
-            <span className="info-strip__icon" aria-hidden="true">
-              <CreditCard size={18} strokeWidth={1.6} />
-            </span>
-            <div>
-              <p className="info-strip__label">Payments at table</p>
-              <p className="info-strip__value">GPay, BHIM UPI, PhonePe & cash</p>
             </div>
           </div>
         </div>
@@ -234,28 +214,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--dark">
-        <div className="container">
-          <div className="section-header-row">
-            <SectionHeading
-              eyebrow="02 · Kitchen & dining"
-              title="Watch the kitchen at work"
-              description="Real clips from Sargasan — high-flame wok tossing, fresh hand-rolled rotis, plated thalis, and guests at the table."
-            />
-            <CTAButton href="/gallery" variant="secondary">
-              View all {restaurant.videos.length} videos
-            </CTAButton>
-          </div>
-
-          <VideoReels videos={restaurant.videos.slice(0, 4)} theme="dark" homeGrid />
-        </div>
-      </section>
-
+      {/* 02 · Menu preview — moved before reels (F14 credibility sequence) */}
       <section className="section section--tint">
         <div className="container">
           <div className="section-header-row">
             <SectionHeading
-              eyebrow="03 · Selected dishes"
+              eyebrow="02 · Selected dishes"
               title="Ordered most often"
               description="Verified vegetarian favourites across Punjabi paneer, kaju gravies, dal, bhaji pav, Indo-Chinese starters, and shakes."
             />
@@ -278,6 +242,24 @@ export default function HomePage() {
             <p className="price-note" style={{ margin: 0 }}>{restaurant.menuPriceNote}</p>
             <OrderPlatformLinks size="compact" />
           </div>
+        </div>
+      </section>
+
+      {/* 03 · Kitchen reels — now after food content, before reviews (F14) */}
+      <section className="section section--dark">
+        <div className="container">
+          <div className="section-header-row">
+            <SectionHeading
+              eyebrow="03 · Kitchen & dining"
+              title="Watch the kitchen at work"
+              description="Real clips from Sargasan — high-flame wok tossing, fresh hand-rolled rotis, plated thalis, and guests at the table."
+            />
+            <CTAButton href="/gallery" variant="secondary">
+              View all {restaurant.videos.length} videos
+            </CTAButton>
+          </div>
+
+          <VideoReels videos={restaurant.videos.slice(0, 4)} theme="dark" homeGrid />
         </div>
       </section>
 
@@ -329,7 +311,7 @@ export default function HomePage() {
             </div>
             <div className="cta-band__right">
               <p>
-                Send a table request online or call the counter directly for same-day seating and free delivery within TP 9, Sargasan.
+                Send a table request online or call the counter directly for same-day seating and free delivery within TP 9 (Town Planning Scheme 9), Sargasan.
               </p>
               <div className="cta-band__actions">
                 <CTAButton href="/reserve">Request a table</CTAButton>

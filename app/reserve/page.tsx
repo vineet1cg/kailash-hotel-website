@@ -33,7 +33,7 @@ export default function ReservePage() {
                 <Clock3 aria-hidden="true" size={15} strokeWidth={1.6} />
                 Service sittings
               </p>
-              <h2>Opening hours</h2>
+              <p className="eyebrow">Opening hours</p>
               <HoursList />
             </div>
 

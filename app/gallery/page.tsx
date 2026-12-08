@@ -16,7 +16,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow={`${restaurant.videos.length} kitchen reels · ${restaurant.images.length} photos & flyers`}
         title="Photos, reels & owner specials"
-        description="Real clips from our kitchen and dining room, Google Maps space photos, and current takeaway and thali flyers shared by the Kailash team."
+        description="Real clips from our kitchen and dining room, Google Maps space photos, and current takeaway and thali flyers shared by the Kailash team. Free delivery across TP&nbsp;9 (Town Planning Scheme&nbsp;9, Sargasan)."
       />
 
       <section className="section">

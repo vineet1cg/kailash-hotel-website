@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { VideoReels } from "@/components/media-reel-gallery";
 import type { RestaurantImage, RestaurantVideo } from "@/data/restaurant";
 
@@ -15,9 +15,62 @@ type GalleryBrowserProps = {
 
 export function GalleryBrowser({ images, videos }: GalleryBrowserProps) {
   const [tab, setTab] = useState<GalleryTab>("all");
-  const [selectedImage, setSelectedImage] = useState<RestaurantImage | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  // Track which image list is open in the lightbox
+  const [lightboxImages, setLightboxImages] = useState<readonly RestaurantImage[]>([]);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // Store the trigger button ref so we can return focus on close (F7/Riley focus trap)
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
+  const spaceImages = images.filter(
+    (img) => img.kind === "restaurant" || img.kind === "food" || img.kind === "menu",
+  );
+  const offerImages = images.filter((img) => img.kind === "offer");
+
+  const selectedImage =
+    selectedIndex !== null && lightboxImages[selectedIndex]
+      ? lightboxImages[selectedIndex]
+      : null;
+
+  function openImage(list: readonly RestaurantImage[], index: number, trigger: HTMLButtonElement) {
+    setLightboxImages(list);
+    setSelectedIndex(index);
+    triggerRef.current = trigger;
+  }
+
+  function closeImage() {
+    setSelectedIndex(null);
+    setLightboxImages([]);
+    // Return focus to the button that opened the lightbox (F7)
+    requestAnimationFrame(() => {
+      triggerRef.current?.focus();
+      triggerRef.current = null;
+    });
+  }
+
+  const goNext = useCallback(() => {
+    if (selectedIndex === null || lightboxImages.length === 0) return;
+    setSelectedIndex((selectedIndex + 1) % lightboxImages.length);
+  }, [selectedIndex, lightboxImages]);
+
+  const goPrev = useCallback(() => {
+    if (selectedIndex === null || lightboxImages.length === 0) return;
+    setSelectedIndex((selectedIndex - 1 + lightboxImages.length) % lightboxImages.length);
+  }, [selectedIndex, lightboxImages]);
+
+  // Keyboard navigation inside lightbox (F13)
+  useEffect(() => {
+    function handleKey(e: KeyboardEvent) {
+      if (selectedIndex === null) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); goNext(); }
+      if (e.key === "ArrowLeft")  { e.preventDefault(); goPrev(); }
+      if (e.key === "Escape")     { closeImage(); }
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [selectedIndex, goNext, goPrev]);
+
+  // Sync native <dialog> open/closed state
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -28,27 +81,23 @@ export function GalleryBrowser({ images, videos }: GalleryBrowserProps) {
     }
   }, [selectedImage]);
 
-  const spaceImages = images.filter(
-    (img) => img.kind === "restaurant" || img.kind === "food" || img.kind === "menu",
-  );
-  const offerImages = images.filter((img) => img.kind === "offer");
+  // Derive consistent counts from same filtered arrays used for rendering (F16)
+  const tabLabels: [GalleryTab, string][] = [
+    ["all", "All media"],
+    ["reels", `Kitchen & guest reels (${videos.length})`],
+    ["space", `Dining room & dishes (${spaceImages.length})`],
+    ["offers", `Owner flyers & thalis (${offerImages.length})`],
+  ];
 
   return (
     <div>
-      <div className="gallery-tabs" role="tablist" aria-label="Gallery categories">
-        {(
-          [
-            ["all", "All media"],
-            ["reels", `Kitchen & guest reels (${videos.length})`],
-            ["space", `Dining room & dishes (${spaceImages.length})`],
-            ["offers", `Owner flyers & thalis (${offerImages.length})`],
-          ] as const
-        ).map(([key, label]) => (
+      {/* F7: replaced role="tablist"/role="tab" with role="group"+aria-pressed — simpler and complete */}
+      <div className="gallery-tabs" role="group" aria-label="Gallery categories">
+        {tabLabels.map(([key, label]) => (
           <button
             key={key}
             type="button"
-            role="tab"
-            aria-selected={tab === key}
+            aria-pressed={tab === key}
             className="filter-chip"
             onClick={() => setTab(key)}
           >
@@ -86,7 +135,7 @@ export function GalleryBrowser({ images, videos }: GalleryBrowserProps) {
               <figure className="gallery-card" key={image.src}>
                 <button
                   type="button"
-                  onClick={() => setSelectedImage(image)}
+                  onClick={(e) => openImage(spaceImages, index, e.currentTarget)}
                   style={{
                     border: 0,
                     padding: 0,
@@ -103,6 +152,8 @@ export function GalleryBrowser({ images, videos }: GalleryBrowserProps) {
                       alt={image.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      placeholder="blur"
+                      blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='%23EAE2D4'/%3E%3C/svg%3E"
                     />
                   </div>
                 </button>
@@ -128,7 +179,7 @@ export function GalleryBrowser({ images, videos }: GalleryBrowserProps) {
             <div>
               <p className="eyebrow">Shared by the owner</p>
               <h2 className="display-title" style={{ fontSize: "1.875rem" }}>
-                Seasonal specials & TP 9 delivery flyers
+                Seasonal specials & TP&nbsp;9 delivery flyers
               </h2>
             </div>
           </div>
@@ -137,7 +188,7 @@ export function GalleryBrowser({ images, videos }: GalleryBrowserProps) {
               <figure className="gallery-card" key={image.src}>
                 <button
                   type="button"
-                  onClick={() => setSelectedImage(image)}
+                  onClick={(e) => openImage(offerImages, index, e.currentTarget)}
                   style={{
                     border: 0,
                     padding: 0,
@@ -154,6 +205,8 @@ export function GalleryBrowser({ images, videos }: GalleryBrowserProps) {
                       alt={image.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      placeholder="blur"
+                      blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='%23EAE2D4'/%3E%3C/svg%3E"
                     />
                   </div>
                 </button>
@@ -167,15 +220,14 @@ export function GalleryBrowser({ images, videos }: GalleryBrowserProps) {
         </section>
       )}
 
+      {/* Lightbox with next/prev navigation (F13) and focus-return on close (F7) */}
       <dialog
         ref={dialogRef}
         className="media-dialog"
         aria-labelledby="gallery-dialog-title"
-        onClose={() => setSelectedImage(null)}
+        onClose={closeImage}
         onClick={(event) => {
-          if (event.target === dialogRef.current) {
-            setSelectedImage(null);
-          }
+          if (event.target === dialogRef.current) closeImage();
         }}
       >
         {selectedImage ? (
@@ -188,7 +240,7 @@ export function GalleryBrowser({ images, videos }: GalleryBrowserProps) {
                 type="button"
                 className="media-dialog__close"
                 aria-label="Close photo"
-                onClick={() => setSelectedImage(null)}
+                onClick={closeImage}
               >
                 <X size={18} strokeWidth={1.6} aria-hidden="true" />
               </button>
@@ -201,6 +253,29 @@ export function GalleryBrowser({ images, videos }: GalleryBrowserProps) {
                 height={selectedImage.height}
               />
             </div>
+            {lightboxImages.length > 1 && (
+              <div className="media-dialog__nav" aria-label="Navigate photos">
+                <button
+                  type="button"
+                  className="media-dialog__nav-btn"
+                  aria-label="Previous photo"
+                  onClick={goPrev}
+                >
+                  <ChevronLeft size={22} strokeWidth={1.6} aria-hidden="true" />
+                </button>
+                <span className="media-dialog__nav-count tabular" aria-live="polite">
+                  {(selectedIndex ?? 0) + 1} / {lightboxImages.length}
+                </span>
+                <button
+                  type="button"
+                  className="media-dialog__nav-btn"
+                  aria-label="Next photo"
+                  onClick={goNext}
+                >
+                  <ChevronRight size={22} strokeWidth={1.6} aria-hidden="true" />
+                </button>
+              </div>
+            )}
             <div className="media-dialog__footer">{selectedImage.source}</div>
           </>
         ) : null}

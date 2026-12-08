@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { restaurant } from "@/data/restaurant";
 
 type OrderPlatformLinksProps = {
-  size?: "default" | "compact";
+  size?: "default" | "compact" | "hero";
 };
 
 function SwiggyGlyph() {
@@ -32,9 +32,10 @@ function ZomatoGlyph() {
 
 export function OrderPlatformLinks({ size = "default" }: OrderPlatformLinksProps) {
   const isCompact = size === "compact";
+  const isHero = size === "hero";
 
   return (
-    <div className={`order-links ${isCompact ? "order-links--compact" : ""}`}>
+    <div className={`order-links ${isCompact ? "order-links--compact" : ""} ${isHero ? "order-links--hero" : ""}`}>
       <a
         className="button order-link order-link--swiggy"
         href={restaurant.business.swiggyUrl}

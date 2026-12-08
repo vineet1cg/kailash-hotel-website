@@ -19,8 +19,8 @@ export default function ContactPage() {
     <main id="main-content">
       <PageHero
         eyebrow="Contact & location"
-        title="Find us in Avani Prasth"
-        description="Shop 8, beside HDFC Bank and near Maruti Amrakunj 3, TP 9, Sargasan, Gandhinagar."
+        title="Visit us in Sargasan, Gandhinagar"
+        description="Shop 8, Avani Prasth, beside HDFC Bank and near Maruti Amrakunj 3, TP 9 (Town Planning Scheme 9), Sargasan, Gandhinagar."
       />
 
       <section className="section">
@@ -43,13 +43,13 @@ export default function ContactPage() {
                 href={`tel:${restaurant.business.orderPhone.e164}`}
               >
                 <Phone aria-hidden="true" size={18} strokeWidth={1.6} />
-                <span>{restaurant.business.orderPhone.display} · Direct orders & TP 9 delivery</span>
+                <span>{restaurant.business.orderPhone.display} · Direct orders & TP 9 (Sargasan) delivery</span>
               </a>
               <a className="contact-link-row tabular" href={`tel:${restaurant.business.phone.e164}`}>
                 <Phone aria-hidden="true" size={18} strokeWidth={1.6} />
                 <span>{restaurant.business.phone.display} · Table & group enquiries</span>
               </a>
-              <p className="contact-link-row" style={{ color: "var(--ink-secondary)", cursor: "default" }}>
+              <p className="contact-link-row--static">
                 <Truck aria-hidden="true" size={18} strokeWidth={1.6} />
                 <span>{restaurant.business.deliveryNote}</span>
               </p>

@@ -85,7 +85,7 @@ export function Footer() {
 
       <div className="container footer__bottom">
         <p>© {new Date().getFullYear()} {restaurant.business.name}</p>
-        <p>Pure vegetarian diner · TP 9, Sargasan</p>
+        <p>Pure vegetarian diner · TP 9 (Town Planning Scheme 9), Sargasan</p>
       </div>
     </footer>
   );
